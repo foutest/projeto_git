@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: Resolvendo Erros de Permissão (403) com SSH</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #e8f4f8;
+            color: #2c3e50;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        h1 {
+            color: #3498db;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            border-left: 5px solid #2ecc71;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #e67e22;
+            margin-top: 20px;
+        }
+        .step {
+            margin-bottom: 25px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        code {
+            background-color: #ecf0f1;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #c0392b;
+            font-weight: bold;
+        }
+        .terminal-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+        .terminal-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .warning {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tutorial Definitivo: Autenticação Git via SSH</h1>
+    <p>Este guia resume o processo de transição de HTTPS para SSH para resolver problemas de autenticação e usar o Git sem a necessidade de digitar a senha ou PAT a cada <code>push</code>.</p>
+
+    <h2>I. 🛑 O Problema Inicial (HTTPS)</h2>
+    <div class="step">
+        <p>O erro <code>remote: Permission denied</code> ou <code>fatal: The requested URL returned error: 403</code> ocorre porque o GitHub não aceita mais a senha da sua conta via terminal. Mesmo usando um Personal Access Token (PAT), é necessário um gerenciador de credenciais, o que pode ser complicado.</p>
+        <p>A solução é usar o protocolo **SSH** (Secure Shell), que usa chaves criptográficas para autenticar.</p>
+    </div>
+
+    <h2>II. 🗝️ Geração do Par de Chaves SSH</h2>
+
+    <div class="step">
+        <h3>Passo 1: Gerar as Chaves (Pública e Privada)</h3>
+        <p>Use o algoritmo ED25519 (o mais seguro) e adicione seu e-mail como comentário. Pressione Enter para salvar no caminho padrão (<code>~/.ssh/id_ed25519</code>).</p>
+        <div class="terminal-block">
+            <pre>ssh-keygen -t ed25519 -C "seu_email@exemplo.com"</pre>
+        </div>
+        <p class="warning">**IMPORTANTE:** Crie e memorize uma **Passphrase** (senha de proteção) quando solicitado.</p>
+    </div>
+
+    <div class="step">
+        <h3>Passo 2: Iniciar o Agente SSH e Adicionar a Chave</h3>
+        <p>O Agente SSH armazena sua Passphrase na memória, eliminando a necessidade de digitá-la a cada <code>push</code>.</p>
+        <div class="terminal-block">
+            <pre>eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519</pre>
+        </div>
+        <p>Neste ponto, você digitará sua **Passphrase** (apenas uma vez por sessão do terminal).</p>
+    </div>
+
+    <div class="step">
+        <h3>Passo 3: Copiar a Chave Pública</h3>
+        <p>A Chave Pública (o arquivo <code>.pub</code>) deve ser copiada para o GitHub. Use o comando <code>cat</code> para exibir e **copie toda a linha** que aparecer no seu terminal.</p>
+        <div class="terminal-block">
+            <pre>cat ~/.ssh/id_ed25519.pub</pre>
+        </div>
+        <p class="success">Resultado copiado: (Ex: <code>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5...</code>)</p>
+    </div>
+
+    <h2>III. 🔗 Vinculação ao GitHub</h2>
+
+    <div class="step">
+        <h3>Passo 4: Colar a Chave no GitHub</h3>
+        <ol>
+            <li>Acesse **GitHub Settings** (Configurações).</li>
+            <li>No menu lateral, clique em **SSH and GPG keys**.</li>
+            <li>Clique em **New SSH key**.</li>
+            <li>Defina um Título (Ex: "Linux VirtualBox").</li>
+            <li>Cole a linha inteira copiada no Passo 3 no campo "Key".</li>
+            <li>Clique em **Add SSH key**.</li>
+        </ol>
+    </div>
+
+    <h2>IV. ✔️ Teste e Sucesso</h2>
+
+    <div class="step">
+        <h3>Passo 5: Teste Final de Autenticação</h3>
+        <p>Rode este comando. Se você receber a mensagem de sucesso, sua configuração está pronta.</p>
+        <div class="terminal-block">
+            <pre>ssh -T git@github.com</pre>
+        </div>
+        <p class="success">**Resposta Esperada:** <code>Hi foutest! You've successfully authenticated...</code></p>
+    </div>
+
+    <h2>V. 🔄 Conclusão: Apagar e Clonar (Método SSH)</h2>
+    <div class="step">
+        <p>Como o protocolo foi alterado, o repositório local antigo pode ter configurações conflitantes. A opção mais limpa é apagá-lo e clonar novamente usando o novo protocolo SSH.</p>
+
+        <h3>Passo 6: Apagar e Clonar</h3>
+        <p>Use os comandos a seguir (assumindo que você está fora da pasta <code>projeto_git</code>):</p>
+        <div class="terminal-block">
+            <pre># 1. Apague a pasta antiga (se estiver fora dela)
+rm -rf projeto_git
+
+# 2. Clone o repositório novamente, agora usando o URL SSH
+git clone git@github.com:foutest/projeto_git.git
+
+# 3. Entre na nova pasta clonada
+cd projeto_git</pre>
+        </div>
+        <p class="success">A partir de agora, o <code>git push</code> e <code>git pull</code> funcionarão **automaticamente**, sem pedir senha.</p>
+    </div>
+</div>
+
+</body>
+</html>
