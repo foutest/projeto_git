@@ -67,5 +67,15 @@
         <p class="success" id="successMsg">✔ Login realizado com sucesso!</p>
     </div>
 
+    <script>
+        function login() {
+            document.getElementById("successMsg").style.display = "block";
+
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 2000); // 2 segundos
+        }
+    </script>
+
 </body>
 </html>
