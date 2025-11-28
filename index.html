@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo Essencial: Git e GitHub para Linux</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        .git-concept, .git-command, .github-info {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        .command-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .command-table th, .command-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .command-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        code {
+            background-color: #e7e7e7;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #c0392b;
+        }
+        .important-note {
+            background-color: #f39c12;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 Resumo Essencial: Git e GitHub para Linux</h1>
+    <p>Guia rápido dos conceitos e comandos fundamentais aprendidos, focado no uso via terminal Linux.</p>
+
+    <hr>
+
+    <h2>1. 💡 Conceitos Fundamentais</h2>
+
+    <div class="git-concept">
+        <h3>**O que é Git?** (Sistema de Controle de Versão Distribuído)</h3>
+        <ul>
+            <li>É um **software** instalado localmente (no Linux).</li>
+            <li>Função: **Rastrear e gerenciar** as alterações nos arquivos do seu projeto.</li>
+            <li>Permite voltar a versões anteriores e trabalhar em ambientes isolados (Branches).</li>
+        </ul>
+    </div>
+
+    <div class="git-concept github-info">
+        <h3>**O que é GitHub?** (Plataforma de Hospedagem)</h3>
+        <ul>
+            <li>É um **serviço online** que **hospeda** seus repositórios Git (código).</li>
+            <li>Função: **Colaboração**, backup e portfólio.</li>
+            <li>Conexão: Seus comandos <code>git push</code> e <code>git pull</code> interagem com o GitHub.</li>
+        </ul>
+    </div>
+
+    <h2>2. ⚙️ Configuração e Ciclo de Commit</h2>
+
+    <div class="git-concept">
+        <h3>Configuração Inicial (No Terminal Linux)</h3>
+        <p>Define quem fez o commit:</p>
+        <p><code>git config --global user.name "Seu Nome"</code></p>
+        <p><code>git config --global user.email "seu.email@exemplo.com"</code></p>
+    </div>
+
+    <h3>O Bloco de Construção: Commit</h3>
+    <div class="git-concept">
+        <p>Um **Commit** é um **instantâneo** (foto) do seu projeto em um dado momento, salvando um conjunto de alterações lógicas.</p>
+        <p>Cada Commit possui um **Hash SHA-1** (ID único), autor, data e uma **mensagem descritiva**.</p>
+    </div>
+
+    <h2>3. 🚀 Comandos Essenciais do Git</h2>
+
+    <table class="command-table">
+        <thead>
+            <tr>
+                <th>Comando</th>
+                <th>Função</th>
+                <th>Exemplo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>git init</code></td>
+                <td>Inicializa um novo repositório Git local.</td>
+                <td><code>git init</code></td>
+            </tr>
+            <tr>
+                <td><code>git status</code></td>
+                <td>Mostra o status atual dos arquivos (modificados, staged, untracked).</td>
+                <td><code>git status</code></td>
+            </tr>
+            <tr>
+                <td><code>git add .</code></td>
+                <td>Adiciona todas as modificações à **Área de Staging** (prepara para o commit).</td>
+                <td><code>git add .</code></td>
+            </tr>
+            <tr>
+                <td><code>git commit -m "msg"</code></td>
+                <td>Salva as alterações staged no histórico local.</td>
+                <td><code>git commit -m "Adiciona funcionalidade X"</code></td>
+            </tr>
+            <tr>
+                <td><code>git log</code></td>
+                <td>Visualiza o histórico de commits.</td>
+                <td><code>git log</code></td>
+            </tr>
+            <tr>
+                <td><code>git remote add origin [url]</code></td>
+                <td>Conecta o repositório local ao repositório remoto (GitHub).</td>
+                <td><code>git remote add origin https://...</code></td>
+            </tr>
+            <tr>
+                <td><code>git push -u origin main</code></td>
+                <td>Envia os commits locais para o GitHub. **Primeiro push** cria a conexão.</td>
+                <td><code>git push -u origin main</code></td>
+            </tr>
+            <tr>
+                <td><code>git pull origin main</code></td>
+                <td>Baixa e integra as alterações do GitHub para o seu local.</td>
+                <td><code>git pull origin main</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. 🌳 Branches (Ramificações)</h2>
+
+    <div class="git-concept">
+        <h3>Conceito:</h3>
+        <p>Uma **Branch** é um **ambiente de desenvolvimento isolado**. Ela permite que você trabalhe em uma nova funcionalidade ou correção sem afetar a Branch principal (<code>main</code>) até que esteja pronto.</p>
+        <p><strong>Benefício:</strong> Isolamento de código, colaboração paralela e facilitação de revisão (Pull Requests).</p>
+    </div>
+
+    <h3>Comandos de Branch</h3>
+    <table class="command-table">
+        <thead>
+            <tr>
+                <th>Comando</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>git branch</code></td>
+                <td>Lista todas as branches locais. A branch atual é marcada com um <code>*</code>.</td>
+            </tr>
+            <tr>
+                <td><code>git branch [nome]</code></td>
+                <td>Cria uma nova branch.</td>
+            </tr>
+            <tr>
+                <td><code>git branch -a</code></td>
+                <td>Lista todas as branches (locais e remotas).</td>
+            </tr>
+            <tr>
+                <td><code>git checkout [nome]</code></td>
+                <td>Muda o seu ambiente de trabalho para a branch especificada.</td>
+            </tr>
+            <tr>
+                <td><code>git merge [branch]</code></td>
+                <td>Combina as alterações da branch especificada na branch atual.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="important-note">
+        <h3>⚠️ Lembrete Crítico de Autenticação (Linux)</h3>
+        <p>O GitHub **não aceita mais sua senha** para <code>git push</code> via HTTPS. Você deve usar um:</p>
+        <p><strong>Personal Access Token (PAT)</strong>, que deve ser copiado e usado como "Senha" (Password) ao rodar o <code>git push</code> no terminal.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
